@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Happy Birthday Mia ❤️</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        .game-box {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            width: 340px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            z-index: 2;
+        }
+        h1 { color: #ff4d6d; }
+        button {
+            padding: 10px 20px;
+            margin: 8px;
+            border: none;
+            border-radius: 8px;
+            background: #ff4d6d;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        button:hover { background: #e63950; }
+        #game, #letter { display: none; }
+        #pesan {
+            margin-top: 10px;
+            color: #ff4d6d;
+            font-weight: bold;
+        }
+        textarea {
+            width: 100%;
+            height: 100px;
+            border-radius: 8px;
+            padding: 8px;
+        }
+        .heart {
+            position: absolute;
+            font-size: 40px;
+            animation: float 4s linear;
+        }
+        @keyframes float {
+            from { transform: translateY(100vh); opacity: 1; }
+            to { transform: translateY(-10vh); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- AUDIO -->
+<audio id="bgMusic" loop>
+    <source src="perfect.mp3" type="audio/mpeg">
+</audio>
+
+<div class="game-box">
+    <div id="login">
+        <h1>Masukkan Password</h1>
+        <input type="password" id="password" placeholder="Password">
+        <br><br>
+        <button onclick="cekPassword()">Masuk</button>
+        <p id="error" style="color:red"></p>
+    </div>
+
+    <div id="game">
+        <h1> HAPPY BIRTHDAY SAYANGGG </h1>
+        <p>Klik tombolnya ya sayanggg </p>
+        <button onclick="klikCinta()"> Klik Ini!</button>
+        <div id="pesan"></div>
+        <br>
+        <button onclick="bukaSurat()"> Buka Surat Cinta</button>
+    </div>
+
+    <div id="letter">
+        <h3>💌 Surat Cinta</h3>
+        <textarea placeholder="selamat ulang tahun yang ke 20 tahun sayanggg, jangan lupa bersyukur yahhh sayanggg, dihari kamu yang special iniiii aku mw ngomonggg, jaga kesehatannnn demi akuuu yahhh sayanggg, mammm sehari minimal 2x sehari ndaaa boleh sehari sekali yahhh, bahagiaaa teruss oteyyyy, jangannn banyakk sedihhnya, di umur kamu yg sudah 20 tahun iniii aku selalu support kamu di setiap hal yang kamu lakuin sayanggg, jangan berpikir akuuu gabole ini ituu yahhh aku bolehin kok sayanggg, semoga kuliah kamuuuu lancarrr dannn ipk smt ini naik dari smt kemarin aamiin, teyusss apalagii yhhh ndabolee sediiii, kl ovt tntg apapun itu harus langsung ngomong yaa sayangkuu ndabolee dipendem, teyusss kalo lagi sedii gabolee berlarut larutt oteyyy,
+ ndabolee negatif thinking muyuu, ndabolee ego muyuu, buka lembaran baru di umur baruu ini yaa sayangggggg yg bikin kamu jd lebih baikk, lakuin itu buat diri kamu sendirii oteyyy, belakangan ini kamu sering boboo malemmmm, jangan bobo malem malemm sayangggg nnti ubah jam tidur oteyyyy,akuuu gatau mw nuliss apalagiiii intinyaa sehat,bahagia,makin pinter,jadi pacar aku ampe kita nikah oteyyyy, maaciiiii sayanggggggggg udh ngehargain akuuu, udh ngasih hadiah ke akuu , dan makasihh atas semua hal yg udah kamu lakuin untuk akuu, aku ngetiknya sambil nangis hehe, for the last happy birthday sayanggggggg<3"></textarea>
+    </div>
+</div>
+
+<script>
+    function cekPassword() {
+        const pass = document.getElementById("password").value;
+        if (pass === "09022024") {
+            document.getElementById("login").style.display = "none";
+            document.getElementById("game").style.display = "block";
+
+            // PUTAR MUSIK SETELAH KLIK
+            const music = document.getElementById("bgMusic");
+            music.volume = 0.7;
+            music.play();
+        } else {
+            document.getElementById("error").innerText = "Password salah ";
+        }
+    }
+
+    function klikCinta() {
+        const random = Math.floor(Math.random() * 2);
+        let simbol, pesan;
+
+        if (random === 0) {
+            simbol = "🌹";
+            pesan = "Selamat ulang tahun yang ke-20 sayanggg ";
+        } else {
+            simbol = "💍";
+            pesan = "Semoga kamu sehat, bahagia,lancar rezeki dan semua mimpimu tercapai aamiinn";
+        }
+
+        document.getElementById("pesan").innerHTML = pesan;
+        buatAnimasi(simbol);
+    }
+
+    function bukaSurat() {
+        document.getElementById("letter").style.display = "block";
+    }
+
+    function buatAnimasi(simbol) {
+        const item = document.createElement("div");
+        item.className = "heart";
+        item.innerText = simbol;
+        item.style.left = Math.random() * 100 + "vw";
+        document.body.appendChild(item);
+        setTimeout(() => item.remove(), 4000);
+    }
+
+    // animasi hati otomatis
+    setInterval(() => buatAnimasi("💖"), 900);
+    setInterval(() => buatAnimasi("❤️"), 1200);
+    setInterval(() => buatAnimasi("💕"), 1500);
+</script>
+
+</body>
+</html>
